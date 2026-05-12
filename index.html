@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARDEWA · Propuesta Comercial V4.0 · Basket B02 USA · Tokenización Residencial</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #080808;
+            --bg-secondary: #0d0d0d;
+            --bg-card: #111111;
+            --border-color: #1f1f1f;
+            --border-light: #2a2a2a;
+            --accent: #22C55E;
+            --accent-hover: #16A34A;
+            --accent-bg: rgba(34, 197, 94, 0.06);
+            --text-primary: #FFFFFF;
+            --text-secondary: #E8E8E8;
+            --text-tertiary: #999999;
+            --text-muted: #666666;
+            --gold: #C8963E;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-primary);
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 400;
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+        .container-narrow { max-width: 900px; margin: 0 auto; padding: 0 2rem; }
+
+        h1, h2, .headline {
+            font-family: 'Bebas Neue', cursive;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+        h1 { font-size: clamp(2.8rem, 5vw, 4.5rem); line-height: 0.95; }
+        h2 { font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.1; color: var(--text-primary); margin-bottom: 1rem; }
+        h3 { font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 1.3rem; color: var(--text-primary); margin-bottom: 0.8rem; }
+        .section-tag {
+            font-family: 'DM Mono', monospace; font-weight: 500; font-size: 0.75rem;
+            text-transform: uppercase; letter-spacing: 3px; color: var(--accent);
+            margin-bottom: 0.5rem; display: block;
+        }
+        .accent-line { width: 80px; height: 3px; background: var(--accent); margin: 0.5rem 0 2rem 0; }
+        .green-highlight { color: var(--accent); font-weight: 700; }
+        .gold-highlight { color: var(--gold); font-weight: 700; }
+        .text-secondary { color: var(--text-secondary); }
+        .text-tertiary { color: var(--text-tertiary); }
+        .text-muted { color: var(--text-muted); font-size: 0.9rem; }
+        .text-lg { font-size: 1.1rem; line-height: 1.7; }
+
+        /* NAVBAR */
+        .navbar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1.5rem 0; border-bottom: 1px solid var(--border-color);
+            position: sticky; top: 0; z-index: 1000;
+            background: rgba(8,8,8,0.9); backdrop-filter: blur(12px);
+        }
+        .logo { font-family: 'Bebas Neue', cursive; font-size: 2rem; letter-spacing: 2px; color: var(--text-primary); text-decoration: none; }
+        .logo span { color: var(--accent); }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { color: var(--text-tertiary); text-decoration: none; font-weight: 500; font-size: 0.85rem; transition: var(--transition); }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* SECCIONES */
+        .section { padding: 6rem 0; border-top: 1px solid var(--border-color); }
+        .section-dark { background: var(--bg-secondary); }
+        .section:first-of-type { border-top: none; }
+
+        /* TABLAS */
+        .table-wrap { overflow-x: auto; margin: 2rem 0; }
+        table { width: 100%; border-collapse: collapse; font-family: 'DM Mono', monospace; font-size: 0.85rem; color: var(--text-secondary); }
+        th { text-align: left; padding: 1rem 1.2rem; border-bottom: 2px solid var(--border-light); font-weight: 600; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 1px; font-size: 0.7rem; background: var(--bg-card); }
+        td { padding: 0.9rem 1.2rem; border-bottom: 1px solid #1a1a1a; }
+        tr:last-child td { border-bottom: none; }
+        tr.total-row { border-top: 2px solid var(--accent); font-weight: 700; }
+
+        /* CARDS */
+        .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+        .card {
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: 16px; padding: 2rem; transition: var(--transition);
+        }
+        .card:hover { border-color: var(--border-light); transform: translateY(-2px); }
+        .card.featured { border-color: var(--accent); background: var(--accent-bg); }
+        .card-tag {
+            display: inline-block; background: rgba(34,197,94,0.1); color: var(--accent);
+            padding: 0.3rem 0.8rem; border-radius: 100px; font-size: 0.65rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem;
+        }
+        .card h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+        .card p, .card li { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; margin-bottom: 0.4rem; }
+        .card ul { list-style: none; padding: 0; margin-top: 0.8rem; }
+        .card ul li { padding-left: 1.2rem; position: relative; }
+        .card ul li::before { content: ''; position: absolute; left: 0; top: 0.6rem; width: 5px; height: 5px; background: var(--accent); border-radius: 50%; }
+
+        /* BOTONES */
+        .btn-primary {
+            background: var(--accent); color: #000; border: none;
+            padding: 0.9rem 2.2rem; border-radius: 100px; font-family: 'DM Sans', sans-serif;
+            font-weight: 700; font-size: 0.85rem; cursor: pointer; text-transform: uppercase;
+            letter-spacing: 0.5px; transition: var(--transition); text-decoration: none; display: inline-block;
+        }
+        .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); }
+
+        /* FOOTER */
+        .footer { text-align: center; padding: 3rem 0; border-top: 1px solid var(--border-color); color: var(--text-muted); font-size: 0.85rem; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .section { padding: 4rem 0; }
+            .headline { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container" style="display:flex;justify-content:space-between;align-items:center;width:100%;">
+            <a href="#" class="logo">ARDEWA<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="#oportunidad">Oportunidad</a></li>
+                <li><a href="#estructura">Arquitectura</a></li>
+                <li><a href="#verificacion">Verificación</a></li>
+                <li><a href="#proceso">Proceso</a></li>
+                <li><a href="#economia">Economía</a></li>
+                <li><a href="#riesgos">Riesgos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <!-- HERO -->
+        <section class="section" style="padding-top:4rem;">
+            <div class="container-narrow" style="text-align:center;">
+                <span class="section-tag">Propuesta Comercial V4.0 · Confidencial · 2026</span>
+                <h1>BASKET B02 · USA EDITION<br>TOKENIZACIÓN RESIDENCIAL</h1>
+                <div class="accent-line" style="margin:1rem auto 2rem;"></div>
+                <p class="text-lg text-secondary">
+                    Infraestructura regulada para que propietarios de bienes raíces residenciales en EE.UU. accedan a capital institucional global sin vender, sin deuda convencional y sin perder la propiedad legal.
+                    Estructura de doble vehículo ARDEWA con integración del Artículo 12 de la UCC.
+                </p>
+            </div>
+        </section>
+
+        <!-- KEY METRICS -->
+        <section class="section section-dark">
+            <div class="container">
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Métrica</th><th>Valor</th><th>Notas</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>Activos Subyacentes</strong></td><td>Propiedades residenciales en EE.UU.</td><td>Unifamiliares, multifamiliares, condominios</td></tr>
+                            <tr><td><strong>Valor de Mercado (Ejemplo Pool)</strong></td><td class="green-highlight">USD 10,000,000</td><td>10 propiedades, valor medio USD 1M</td></tr>
+                            <tr><td><strong>Estructura Legal</strong></td><td>Delaware LLC + DIFC PC (Dubai)</td><td>Doble vehículo con Revenue Assignment y UCC-1</td></tr>
+                            <tr><td><strong>Protección para Inversores</strong></td><td class="green-highlight">Artículo 12 UCC</td><td>Tokens califican como Controllable Electronic Records (CERs)</td></tr>
+                            <tr><td><strong>Capital Neto a Propietarios (70% tokens vendidos)</strong></td><td class="green-highlight">≈ USD 6,500,000</td><td>+ USD 3,000,000 en tokens retenidos (30%)</td></tr>
+                            <tr><td><strong>Rentabilidad Anual Estimada</strong></td><td>6% – 8% (sobre NAV verificado)</td><td>Distribuciones mensuales automáticas vía Smart Contract</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 00 OPORTUNIDAD -->
+        <section class="section" id="oportunidad">
+            <div class="container-narrow">
+                <span class="section-tag">00 / Oportunidad</span>
+                <h2>El problema: liquidez sin perder el activo</h2>
+                <div class="accent-line"></div>
+                <p class="text-lg text-secondary">
+                    Propietarios de bienes raíces residenciales en Estados Unidos poseen más de USD 47 billones en activos. Sin embargo, las opciones tradicionales son insuficientes: vender implica perder el activo, comisiones del 2% al 6% e impuestos sobre ganancias de capital; refinanciar solo ofrece hasta el 75% del valor, requiere verificación de ingresos y tarda de 60 a 120 días; el capital privado exige dilución de propiedad y TIR del 20% al 35%.
+                </p>
+                <div class="cards-grid" style="margin-top:2rem;">
+                    <div class="card featured">
+                        <span class="card-tag">Problema</span>
+                        <h3>Sin canal eficiente hacia el capital institucional global</h3>
+                        <p>Los propietarios no pueden acceder a liquidez internacional sin ceder el control o la propiedad. No existe un mecanismo regulado que conecte activos residenciales con inversores institucionales fuera de EE.UU.</p>
+                    </div>
+                    <div class="card">
+                        <span class="card-tag">Solución ARDEWA</span>
+                        <h3>Tokenización regulada sin venta ni deuda</h3>
+                        <p>ARDEWA Basket B02 USA Edition permite a los propietarios contribuir los derechos económicos de sus propiedades a un vehículo regulado transfronterizo, recibiendo capital inmediato sin vender, reteniendo el título de propiedad y participando en el 30% de los tokens emitidos.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 01 ARQUITECTURA LEGAL (incluye UCC Art. 12) -->
+        <section class="section section-dark" id="estructura">
+            <div class="container-narrow">
+                <span class="section-tag">01 / Arquitectura Legal</span>
+                <h2>Estructura de Doble Vehículo + UCC Artículo 12</h2>
+                <div class="accent-line"></div>
+                <p class="text-lg text-secondary">
+                    El modelo combina un vehículo en Estados Unidos (Delaware LLC) que mantiene el título legal de las propiedades, con un vehículo en Dubai (DIFC Prescribed Company) que concentra los derechos económicos y respalda la emisión regulada de tokens ARVA bajo VARA. La innovación más reciente es la incorporación del <strong>Artículo 12 de la UCC</strong>, que otorga a los tokens el estatus de "Controllable Electronic Records" (CERs) bajo la ley comercial estadounidense, reforzando la seguridad jurídica para inversores institucionales.
+                </p>
+
+                <h3 style="margin-top:2rem;">Capa 1 · Estados Unidos</h3>
+                <ul class="text-lg text-secondary" style="list-style:disc; padding-left:2rem;">
+                    <li>Propietario mantiene el título en el Registro de la Propiedad correspondiente.</li>
+                    <li>Se constituye o se utiliza una Delaware LLC existente como vehículo tenedor del título.</li>
+                    <li>Se firma un <strong>Revenue Assignment Agreement</strong> que asigna los derechos sobre ingresos por alquiler y apreciación al DIFC PC en Dubai.</li>
+                    <li>Se presenta una declaración de financiamiento <strong>UCC-1</strong> ante la Secretaría de Estado del estado correspondiente, perfeccionando la garantía sobre el flujo de ingresos.</li>
+                </ul>
+
+                <h3 style="margin-top:2rem;">Capa 2 · Dubai (DIFC)</h3>
+                <ul class="text-lg text-secondary" style="list-style:disc; padding-left:2rem;">
+                    <li>Se constituye una <strong>DIFC Prescribed Company (PCR 2024)</strong> con propósito de financiación estructurada.</li>
+                    <li>La DIFC PC es la acreedora garantizada de la LLC estadounidense y titular de los derechos económicos.</li>
+                    <li>Un Emisor Regulado (licencia VARA) acuña los tokens <strong>ARVA</strong> en XRP Ledger, representando la posición de crédito de los inversores.</li>
+                </ul>
+
+                <h3 style="margin-top:2rem;">Integración del Artículo 12 de la UCC</h3>
+                <p class="text-lg text-secondary">
+                    Cada token ARVA emitido bajo este modelo califica como un <strong>"Controllable Electronic Record" (CER)</strong> según el Artículo 12 de la UCC. Esto trae tres beneficios concretos:
+                </p>
+                <ul class="text-lg text-secondary" style="list-style:disc; padding-left:2rem;">
+                    <li><strong>Perfección por control:</strong> Los inversores que obtienen control del token tienen una garantía perfeccionada con prioridad sobre otros acreedores, sin necesidad de presentar documentos adicionales.</li>
+                    <li><strong>Protección de "qualifying purchaser":</strong> Los compradores de buena fe que adquieren el control del token están protegidos contra reclamaciones de propiedad conflictivas, brindando seguridad jurídica adicional bajo la ley de EE.UU.</li>
+                    <li><strong>Reconocimiento uniforme:</strong> El Artículo 12 está siendo adoptado por estados clave (Nueva York ya lo promulgó), facilitando la aceptación del token como activo digital legítimo en los mercados de capitales estadounidenses.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 02 VERIFICACIÓN TÉCNICA -->
+        <section class="section" id="verificacion">
+            <div class="container-narrow">
+                <span class="section-tag">02 / Verificación Técnica · Assetium</span>
+                <h2>Gemelo Digital y Auditoría Continua</h2>
+                <div class="accent-line"></div>
+                <p class="text-lg text-secondary">
+                    Ningún token se emite hasta que Assetium verifica independientemente cada propiedad. Assetium es la primera plataforma que crea un <strong>Gemelo Digital</strong> de cada inmueble y lo integra en un ecosistema de auditoría continua para RWA, combinando verificación satelital, escaneo LiDAR y auditoría Big 4.
+                </p>
+                <div class="cards-grid" style="margin-top:2rem;">
+                    <div class="card">
+                        <h3>Etapa 1 · Satélite + Documental</h3>
+                        <p>Procesamiento de imágenes satelitales (MKGT, proveedor licenciado por la Agencia Espacial de EAU). Cruce con registros del condado, MLS y título de propiedad. 72-96 horas.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Etapa 2 · Inspección LiDAR</h3>
+                        <p>Escaneo interior completo con LiDAR, capturando área exacta, estado estructural y calidad de acabados. Informe independiente generado por el motor Geo-Sentinel.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Etapa 3 · Gemelo Digital en XRP Ledger</h3>
+                        <p>Publicación inmutable del Trust Score (0 a 100) y del NAV verificado para cada propiedad y para el pool agregado. Base para el Whitepaper y la aprobación VARA.</p>
+                    </div>
+                </div>
+                <p class="text-lg text-secondary" style="margin-top:2rem;">
+                    <strong>Auditoría para cumplimiento VARA:</strong> Un topógrafo acreditado por RICS certifica la metodología LiDAR y el cálculo del NAV. Una firma Big 4 (Deloitte, PwC, KPMG o EY) audita cada seis meses la cadena de datos desde la inspección física hasta la publicación en XRP Ledger.
+                </p>
+            </div>
+        </section>
+
+        <!-- 03 PROCESO -->
+        <section class="section section-dark" id="proceso">
+            <div class="container-narrow">
+                <span class="section-tag">03 / Proceso de 15 Pasos</span>
+                <h2>Desde la firma hasta la liquidez T+1</h2>
+                <div class="accent-line"></div>
+                <p class="text-lg text-secondary">
+                    El Originador (creador del Basket) paga solo USD 5,000 al firmar el contrato con ARDEWA. No se realiza ningún otro pago hasta que el Distribuidor Regulado confirme por escrito la pre-aprobación. Si no hay confirmación, el proceso se detiene y la exposición máxima es de USD 5,000.
+                </p>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Paso</th><th>Actividad</th></tr></thead>
+                        <tbody>
+                            <tr><td>1</td><td>Firma del contrato con ARDEWA – Pago de USD 5,000</td></tr>
+                            <tr><td>2</td><td>Assetium: revisión satelital y documental preliminar</td></tr>
+                            <tr><td>3</td><td><strong>PUERTA:</strong> Pre-aprobación del Distribuidor Regulado</td></tr>
+                            <tr><td>4</td><td>Assetium: verificación física completa (LiDAR) – USD 30,000</td></tr>
+                            <tr><td>5</td><td>Constitución/verificación de Delaware LLC, opinión FIRPTA, Revenue Assignment, UCC-1</td></tr>
+                            <tr><td>6</td><td>Constitución de DIFC Prescribed Company en Dubai</td></tr>
+                            <tr><td>7</td><td>Certificación RICS y primera auditoría Big 4</td></tr>
+                            <tr><td>8</td><td>Firma de acuerdos con Emisor Regulado y Custodio</td></tr>
+                            <tr><td>9</td><td>ARDEWA entrega borrador de Whitepaper y Tokenomics</td></tr>
+                            <tr><td>10</td><td>Desarrollo y auditoría del Smart Contract</td></tr>
+                            <tr><td>11</td><td>Presentación a VARA (4 a 8 semanas)</td></tr>
+                            <tr><td>12</td><td>Acuñación de tokens ARVA B02 USA en XRP Ledger</td></tr>
+                            <tr><td>13</td><td>Distribución institucional – liquidez inmediata</td></tr>
+                            <tr><td>14</td><td>Liquidación OTC T+1 y transferencia fiat a propietarios</td></tr>
+                            <tr><td>15</td><td>Activación del Dashboard ARDEWA; distribuciones mensuales automáticas el día 15</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04 ECONOMÍA -->
+        <section class="section" id="economia">
+            <div class="container-narrow">
+                <span class="section-tag">04 / Economía del Basket</span>
+                <h2>Estructura de Costos y Resultados (Pool USD 10M, 10 propiedades)</h2>
+                <div class="accent-line"></div>
+
+                <h3>Costos Pre-Cierre (Originador)</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Concepto</th><th>Monto Estimado</th></tr></thead>
+                        <tbody>
+                            <tr><td>Onboarding ARDEWA</td><td>USD 5,000</td></tr>
+                            <tr><td>Assetium Verificación Completa (LiDAR)</td><td>USD 30,000</td></tr>
+                            <tr><td>Asesoría Legal EE.UU. (FIRPTA, Revenue Assignment, UCC-1)</td><td>USD 35,000 – 75,000</td></tr>
+                            <tr><td>Asesoría Legal Dubai (DIFC PC y opinión transfronteriza)</td><td>USD 30,000 – 55,000</td></tr>
+                            <tr><td>Certificación RICS + Auditoría Big 4 (primera)</td><td>USD 55,000 – 110,000</td></tr>
+                            <tr><td>Auditoría de Smart Contract</td><td>USD 12,000 – 18,000</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Capital Neto para Propietarios (70% tokens vendidos)</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Concepto</th><th>Monto</th></tr></thead>
+                        <tbody>
+                            <tr><td>Capital bruto levantado de inversores</td><td class="green-highlight">USD 7,000,000</td></tr>
+                            <tr><td>Comisión de Estructuración ARDEWA (3%)</td><td>- USD 300,000</td></tr>
+                            <tr><td>Tarifa Tecnológica ARDEWA Año 1 (0.75% NAV)</td><td>- USD 75,000</td></tr>
+                            <tr><td>Honorarios Emisor Regulado (0.75% avg)</td><td>- USD 75,000</td></tr>
+                            <tr><td>Integración Custodio + Año 1</td><td>- USD 47,500</td></tr>
+                            <tr class="total-row"><td><strong>Neto a Propietarios Día 1</strong></td><td class="green-highlight"><strong>≈ USD 6,502,500</strong></td></tr>
+                            <tr><td><strong>Tokens retenidos (30%) al NAV de emisión</strong></td><td class="green-highlight"><strong>USD 3,000,000</strong></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-lg text-secondary">
+                    <strong>Total Día 1 (efectivo + tokens retenidos): ≈ USD 9,502,500.</strong> Los propietarios mantienen el título de propiedad, evitan el impuesto a las ganancias de capital y participan en el 30% restante del pool tokenizado.
+                </p>
+            </div>
+        </section>
+
+        <!-- 05 RIESGOS Y VENTAJAS -->
+        <section class="section section-dark" id="riesgos">
+            <div class="container-narrow">
+                <span class="section-tag">05 / Riesgos y Mitigaciones</span>
+                <h2>Protección Reforzada con UCC Artículo 12</h2>
+                <div class="accent-line"></div>
+                <div class="cards-grid">
+                    <div class="card">
+                        <h3>FIRPTA</h3>
+                        <p>La estructura de Revenue Assignment se diseña como cesión contractual de ingresos, no como transferencia de USRPI. Un opinión legal de abogado fiscal especializado confirma que no se gatilla FIRPTA. El Whitepaper incluye esta opinión como anexo.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Retención Fiscal</h3>
+                        <p>Si los tokens se estructuran como deuda y los inversores son no estadounidenses con menos del 10% de participación, aplica la exención de intereses de cartera (IRC 871h) con retención 0%.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Ejecución de Garantías</h3>
+                        <p>La combinación de UCC-1 (perfección sobre el flujo de ingresos) y el Artículo 12 (perfección sobre el token mismo) ofrece una doble capa de protección para los inversores, ejecutable en cortes federales y estatales de EE.UU.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Validez Transfronteriza</h3>
+                        <p>La opinión legal dual (abogado de EE.UU. + abogado de Dubai) confirma la exigibilidad del Revenue Assignment en ambas jurisdicciones, cumpliendo con los requisitos de VARA para activos subyacentes extranjeros.</p>
+                    </div>
+                </div>
+
+                <h3 style="margin-top:2.5rem;">Comparativa: ARDEWA vs. Venta Convencional</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Métrica</th><th>Venta Convencional</th><th class="green-highlight">ARDEWA B02 USA</th></tr></thead>
+                        <tbody>
+                            <tr><td>Precio de salida</td><td>USD 920,000 (mercado -8%)</td><td class="green-highlight">USD 1,000,000 (NAV verificado)</td></tr>
+                            <tr><td>Costos de transacción</td><td>- USD 55,000</td><td>- USD 47,000 (proporcional)</td></tr>
+                            <tr><td>Impuesto a las ganancias de capital</td><td>Sí (20% – 37%)</td><td class="green-highlight">No hay disposición del título</td></tr>
+                            <tr><td>Capital neto Día 1</td><td>≈ USD 650,000</td><td class="green-highlight">≈ USD 653,000 (70% vendido, neto de comisiones)</td></tr>
+                            <tr><td>Activo retenido</td><td>USD 0</td><td class="green-highlight">USD 300,000 en tokens (30%)</td></tr>
+                            <tr><td>Rentas futuras (3 años, 30% retenido)</td><td>USD 0</td><td class="green-highlight">≈ USD 54,000</td></tr>
+                            <tr class="total-row"><td><strong>Valor real a 3 años</strong></td><td><strong>≈ USD 650,000</strong></td><td class="green-highlight"><strong>≈ USD 1,007,000</strong></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-lg text-secondary">
+                    <strong>La ventaja es estructural:</strong> ARDEWA permite acceder a liquidez institucional sin perder el activo, difiriendo impuestos y manteniendo exposición al alza del mercado inmobiliario, todo bajo un marco regulado que ahora incluye la protección adicional del Artículo 12 de la UCC para los inversores.
+                </p>
+            </div>
+        </section>
+
+        <!-- 06 CTA -->
+        <section class="section" style="text-align:center;">
+            <div class="container-narrow">
+                <h2>¿Listo para tokenizar su portafolio residencial?</h2>
+                <p class="text-lg text-secondary" style="margin:1.5rem 0;">
+                    El proceso comienza con una revisión de elegibilidad sin costo. Envíe los datos de su pool (direcciones, valores estimados, historial de rentas, estructura legal actual) y en 48 horas sabrá si califica para un Basket ARDEWA. La exposición máxima antes de la pre‑aprobación del Distribuidor es de solo USD 5,000.
+                </p>
+                <a href="#" class="btn-primary">INICIAR REVISIÓN DE ELIGIBILIDAD</a>
+
+                <div style="margin-top:3rem;">
+                    <p class="text-muted">Socios Clave: Assetium (Verificación de Activos) · Al Tamimi & Company (Legal DIFC) · Credit Agricole CIB (Distribución)</p>
+                    <p class="text-muted">ARDEWA · Basket Model Series · Tokenización Institucional de Activos · Estructuras Aprobadas</p>
+                    <p class="text-muted">Contacto: info@ardewa.com | Dubai, UAE</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container-narrow">
+            <p>CONFIDENCIAL | Esta propuesta está destinada exclusivamente al destinatario y contiene información propietaria. Se prohíbe su distribución no autorizada. © 2026 ARDEWA. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
